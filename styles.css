@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap');
+
+/* ── Identidade visual GasTão ── */
+:root {
+  --blue: #4880ff;
+  --blue-light: rgba(72, 128, 255, 0.12);
+  --green: #00b69b;
+  --red: #f93c65;
+  --bg: #f5f6fa;
+  --border: #e8ecf4;
+  --text: #202224;
+  --muted: #8b909a;
+}
+
+/* ── Sidebar ── */
+.nav-item-active {
+  background: var(--blue);
+  color: #fff;
+}
+
+.nav-item:not(.nav-item-active):hover {
+  background: var(--blue-light);
+  color: var(--blue);
+}
+
+/* ── Cards de estatísticas ── */
+.stat-card {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.stat-card:hover {
+  box-shadow: 0 8px 28px rgba(72, 128, 255, 0.1);
+}
+
+.card-icon-purple { background: rgba(139, 92, 246, 0.12); }
+.card-icon-yellow { background: rgba(234, 179, 8, 0.15); }
+.card-icon-green  { background: rgba(34, 197, 94, 0.12); }
+.card-icon-orange { background: rgba(251, 146, 60, 0.15); }
+
+.trend-up   { color: var(--green); }
+.trend-down { color: var(--red); }
+
+.trend-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+/* ── Header ── */
+.notification-btn {
+  transition: background 0.15s ease;
+}
+
+.notification-btn:hover {
+  background: rgba(72, 128, 255, 0.18);
+}
+
+.profile-dropdown {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+/* Dropdown visível como no mockup (estático, sem JS) */
+@media (max-width: 639px) {
+  .profile-dropdown {
+    display: none;
+  }
+}
+
+/* ── Gráfico Sales Details ── */
+.chart-panel {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.chart-grid {
+  stroke: #eef1f6;
+  stroke-width: 1;
+}
+
+.chart-label {
+  fill: var(--muted);
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.chart-area {
+  fill: url(#chartGradient);
+  fill: rgba(72, 128, 255, 0.08);
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chart-dot {
+  fill: #fff;
+  stroke: var(--blue);
+  stroke-width: 3;
+}
+
+.chart-dot-active {
+  fill: var(--blue);
+  stroke: #fff;
+  stroke-width: 3;
+  r: 7;
+}
+
+.chart-tooltip-bg {
+  fill: var(--blue);
+}
+
+.chart-tooltip-text {
+  fill: #fff;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.month-select {
+  min-width: 120px;
+  cursor: default;
+}
+
+/* ── Scroll suave no menu mobile ── */
+aside nav {
+  scrollbar-width: none;
+}
+
+aside nav::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Ajustes mobile ── */
+@media (max-width: 1023px) {
+  .sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}

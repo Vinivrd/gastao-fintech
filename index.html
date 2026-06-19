@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GasTão — Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gastao: {
+              blue: '#4880ff',
+              bg: '#f5f6fa',
+              text: '#202224',
+              muted: '#8b909a',
+              border: '#e8ecf4',
+            },
+          },
+          fontFamily: {
+            sans: ['Nunito Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen bg-gastao-bg font-sans text-gastao-text antialiased">
+
+  <div class="flex min-h-screen flex-col lg:flex-row">
+
+    <!-- Sidebar -->
+    <aside class="sidebar flex w-full flex-col border-r border-gastao-border bg-white px-4 py-5 lg:w-64 lg:min-h-screen lg:px-5 lg:py-6">
+      <div class="logo mb-6 text-2xl font-extrabold lg:mb-10 lg:text-[26px]">
+        <span class="text-gastao-blue">Gas</span><span class="text-gastao-text">Tão</span>
+      </div>
+
+      <nav class="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:gap-1 lg:overflow-visible lg:pb-0">
+        <a href="#" class="nav-item nav-item-active shrink-0 rounded-lg px-4 py-2.5 text-sm font-semibold lg:w-full lg:py-3">
+          Dashboard
+        </a>
+        <span class="nav-item shrink-0 rounded-lg px-4 py-2.5 text-sm font-medium text-gastao-muted lg:w-full lg:py-3">
+          Expense history
+        </span>
+        <span class="nav-item shrink-0 rounded-lg px-4 py-2.5 text-sm font-medium text-gastao-muted lg:w-full lg:py-3">
+          Add new expense
+        </span>
+      </nav>
+
+      <div class="mt-auto hidden border-t border-gastao-border pt-4 lg:block">
+        <span class="nav-item block rounded-lg px-4 py-2.5 text-sm font-medium text-gastao-muted">Settings</span>
+        <span class="nav-item block rounded-lg px-4 py-2.5 text-sm font-medium text-gastao-muted">Logout</span>
+      </div>
+    </aside>
+
+    <!-- Área principal -->
+    <div class="flex min-h-0 flex-1 flex-col">
+
+      <!-- Header -->
+      <header class="topbar flex flex-wrap items-center gap-3 border-b border-gastao-border bg-white px-4 py-3 sm:px-6 sm:py-4">
+        <div class="search-box relative order-2 w-full sm:order-1 sm:max-w-md sm:flex-1 lg:max-w-lg">
+          <svg class="search-icon absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gastao-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z"/>
+          </svg>
+          <input
+            type="search"
+            placeholder="Search"
+            class="w-full rounded-full border border-gastao-border bg-gastao-bg py-2.5 pl-11 pr-4 text-sm outline-none focus:border-gastao-blue"
+          />
+        </div>
+
+        <div class="order-1 ml-auto flex items-center gap-3 sm:order-2 sm:gap-5">
+          <!-- Notificações -->
+          <div class="relative">
+            <button type="button" class="notification-btn flex h-10 w-10 items-center justify-center rounded-full bg-gastao-blue/10 text-gastao-blue">
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 22a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22zm7-6V11a7 7 0 10-14 0v5l-2 2v1h18v-1l-2-2z"/>
+              </svg>
+            </button>
+            <span class="notification-badge absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white">6</span>
+          </div>
+
+          <!-- Idioma -->
+          <div class="hidden items-center gap-2 sm:flex">
+            <span class="text-lg">🇬🇧</span>
+            <span class="text-sm font-semibold">English</span>
+            <svg class="h-4 w-4 text-gastao-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </div>
+
+          <!-- Perfil + dropdown (estático, como no mockup) -->
+          <div class="profile-menu relative">
+            <div class="flex cursor-default items-center gap-2 sm:gap-3">
+              <div class="avatar flex h-9 w-9 items-center justify-center rounded-full bg-gray-200 sm:h-10 sm:w-10">
+                <svg class="h-5 w-5 text-gray-500" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+              </div>
+              <div class="hidden sm:block">
+                <p class="text-sm font-bold leading-tight">Vinicius Diniz</p>
+                <p class="text-xs text-gastao-muted">Admin</p>
+              </div>
+              <svg class="hidden h-4 w-4 text-gastao-muted sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </div>
+
+            <div class="profile-dropdown absolute right-0 top-full z-20 mt-3 w-52 rounded-xl border border-gastao-border bg-white py-2 shadow-lg">
+              <a href="#" class="dropdown-item flex items-center gap-3 px-4 py-2.5 text-sm font-medium hover:bg-gray-50">
+                <svg class="h-4 w-4 text-gastao-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                </svg>
+                Manage Account
+              </a>
+              <a href="#" class="dropdown-item flex items-center gap-3 px-4 py-2.5 text-sm font-medium hover:bg-gray-50">
+                <svg class="h-4 w-4 text-gastao-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+                </svg>
+                Change Password
+              </a>
+              <a href="#" class="dropdown-item flex items-center gap-3 px-4 py-2.5 text-sm font-medium hover:bg-gray-50">
+                <svg class="h-4 w-4 text-gastao-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+                Activity Log
+              </a>
+              <a href="#" class="dropdown-item flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-red-500 hover:bg-red-50">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                </svg>
+                Log out
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard -->
+      <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+
+        <h1 class="mb-5 text-2xl font-bold sm:mb-6 sm:text-[32px]">Dashboard</h1>
+
+        <!-- Cards de resumo -->
+        <div class="mb-5 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-4 xl:mb-6">
+
+          <article class="stat-card rounded-2xl border border-gastao-border bg-white p-4 sm:p-5">
+            <div class="mb-3 flex items-start justify-between">
+              <p class="text-sm font-semibold text-gastao-muted">Total expenses</p>
+              <span class="card-icon card-icon-purple flex h-10 w-10 items-center justify-center rounded-xl">
+                <svg class="h-5 w-5 text-purple-500" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M5 9.2h3V19H5V9.2zM10.6 5h2.8v14h-2.8V5zm5.6 8H19v6h-2.8v-6z"/>
+                </svg>
+              </span>
+            </div>
+            <p class="text-2xl font-extrabold sm:text-[28px]">$ 5000,00</p>
+            <p class="trend trend-up mt-2 flex items-center gap-1 text-xs font-semibold sm:text-sm">
+              <span class="trend-arrow">↑</span> 8.5% Up from last month
+            </p>
+          </article>
+
+          <article class="stat-card rounded-2xl border border-gastao-border bg-white p-4 sm:p-5">
+            <div class="mb-3 flex items-start justify-between">
+              <p class="text-sm font-semibold text-gastao-muted">Types of expenses</p>
+              <span class="card-icon card-icon-yellow flex h-10 w-10 items-center justify-center rounded-xl">
+                <svg class="h-5 w-5 text-yellow-500" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+              </span>
+            </div>
+            <p class="text-2xl font-extrabold sm:text-[28px]">6</p>
+            <p class="trend trend-up mt-2 flex items-center gap-1 text-xs font-semibold sm:text-sm">
+              <span class="trend-arrow">↑</span> 1.3% Up from last month
+            </p>
+          </article>
+
+          <article class="stat-card rounded-2xl border border-gastao-border bg-white p-4 sm:p-5">
+            <div class="mb-3 flex items-start justify-between">
+              <p class="text-sm font-semibold text-gastao-muted">Installment purchases</p>
+              <span class="card-icon card-icon-green flex h-10 w-10 items-center justify-center rounded-xl">
+                <svg class="h-5 w-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                </svg>
+              </span>
+            </div>
+            <p class="text-2xl font-extrabold sm:text-[28px]">$ 4400,000</p>
+            <p class="trend trend-down mt-2 flex items-center gap-1 text-xs font-semibold sm:text-sm">
+              <span class="trend-arrow">↓</span> 4.3% Down from last month
+            </p>
+          </article>
+
+          <article class="stat-card rounded-2xl border border-gastao-border bg-white p-4 sm:p-5">
+            <div class="mb-3 flex items-start justify-between">
+              <p class="text-sm font-semibold text-gastao-muted">Cash purchases</p>
+              <span class="card-icon card-icon-orange flex h-10 w-10 items-center justify-center rounded-xl">
+                <svg class="h-5 w-5 text-orange-400" fill="currentColor" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="8"/>
+                </svg>
+              </span>
+            </div>
+            <p class="text-2xl font-extrabold sm:text-[28px]">$ 600,000</p>
+            <p class="trend trend-up mt-2 flex items-center gap-1 text-xs font-semibold sm:text-sm">
+              <span class="trend-arrow">↑</span> 1.8% Up from last month
+            </p>
+          </article>
+
+        </div>
+
+        <!-- Gráfico Sales Details -->
+        <section class="chart-panel rounded-2xl border border-gastao-border bg-white p-4 sm:p-6">
+          <div class="mb-4 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
+            <h2 class="text-lg font-bold sm:text-xl">Sales Details</h2>
+            <div class="month-select flex items-center gap-2 rounded-lg border border-gastao-border bg-white px-3 py-2 text-sm font-semibold">
+              October
+              <svg class="h-4 w-4 text-gastao-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="chart-wrapper overflow-x-auto">
+            <svg class="sales-chart w-full min-w-[320px]" viewBox="0 0 800 320" preserveAspectRatio="xMidYMid meet" aria-label="Gráfico de vendas mensais">
+              <!-- Grid horizontal -->
+              <line x1="60" y1="40" x2="760" y2="40" class="chart-grid"/>
+              <line x1="60" y1="100" x2="760" y2="100" class="chart-grid"/>
+              <line x1="60" y1="160" x2="760" y2="160" class="chart-grid"/>
+              <line x1="60" y1="220" x2="760" y2="220" class="chart-grid"/>
+              <line x1="60" y1="280" x2="760" y2="280" class="chart-grid"/>
+
+              <!-- Labels Y -->
+              <text x="40" y="44" class="chart-label">5000</text>
+              <text x="40" y="104" class="chart-label">4000</text>
+              <text x="40" y="164" class="chart-label">3000</text>
+              <text x="40" y="224" class="chart-label">2000</text>
+              <text x="40" y="284" class="chart-label">1000</text>
+
+              <!-- Área preenchida -->
+              <path
+                d="M 120 250 L 200 210 L 320 220 L 420 175 L 520 145 L 620 185 L 720 65 L 720 280 L 120 280 Z"
+                class="chart-area"
+              />
+
+              <!-- Linha -->
+              <polyline
+                points="120,250 200,210 320,220 420,175 520,145 620,185 720,65"
+                class="chart-line"
+              />
+
+              <!-- Pontos -->
+              <circle cx="120" cy="250" r="5" class="chart-dot"/>
+              <circle cx="200" cy="210" r="5" class="chart-dot"/>
+              <circle cx="320" cy="220" r="7" class="chart-dot chart-dot-active"/>
+              <circle cx="420" cy="175" r="5" class="chart-dot"/>
+              <circle cx="520" cy="145" r="5" class="chart-dot"/>
+              <circle cx="620" cy="185" r="5" class="chart-dot"/>
+              <circle cx="720" cy="65" r="5" class="chart-dot"/>
+
+              <!-- Tooltip -->
+              <rect x="278" y="168" width="72" height="32" rx="6" class="chart-tooltip-bg"/>
+              <text x="314" y="189" text-anchor="middle" class="chart-tooltip-text">$ 2000</text>
+
+              <!-- Labels X -->
+              <text x="120" y="305" text-anchor="middle" class="chart-label">1 week</text>
+              <text x="320" y="305" text-anchor="middle" class="chart-label">2 week</text>
+              <text x="520" y="305" text-anchor="middle" class="chart-label">3 week</text>
+              <text x="720" y="305" text-anchor="middle" class="chart-label">4 week</text>
+            </svg>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>
